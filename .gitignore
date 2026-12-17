@@ -1,0 +1,16 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+django1/.venv/
+
+# Local database and secrets
+*.sqlite3
+.env
+
+# Editor and log files
+.vscode/
+*.log
