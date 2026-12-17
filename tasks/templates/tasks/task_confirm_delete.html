@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete task</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tasks/styles.css' %}">
+  </head>
+  <body>
+    <main class="page page-narrow">
+      <a class="back-link" href="{% url 'tasks:detail' task.pk %}">&larr; Back to task</a>
+      <section class="panel delete-panel">
+        <p class="eyebrow">PLEASE CONFIRM</p>
+        <div class="delete-icon" aria-hidden="true">!</div>
+        <h1>Delete this task?</h1>
+        <p class="subtitle">This will permanently remove <strong>{{ task.title }}</strong>. This action cannot be undone.</p>
+        <form method="post" class="actions">
+          {% csrf_token %}
+          <button class="button button-danger button-delete-confirm" type="submit">Yes, delete task</button>
+          <a class="button button-secondary" href="{% url 'tasks:detail' task.pk %}">Cancel</a>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

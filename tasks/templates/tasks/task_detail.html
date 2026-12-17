@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ task.title }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tasks/styles.css' %}">
+  </head>
+  <body>
+    <main class="page page-narrow">
+      <a class="back-link" href="{% url 'tasks:list' %}">&larr; Back to tasks</a>
+      <article class="panel">
+        {% for message in messages %}
+          <p class="notice" role="status" aria-live="polite">{{ message }}</p>
+        {% endfor %}
+        <p class="eyebrow">TASK DETAILS</p>
+        <h1>{{ task.title }}</h1>
+        <p class="description">{{ task.description|default:"No description added." }}</p>
+        <dl class="task-meta">
+          <div>
+            <dt>Status</dt>
+            <dd><span class="status {% if task.completed %}status-done{% else %}status-pending{% endif %}">
+              {% if task.completed %}Completed{% else %}Incomplete{% endif %}
+            </span></dd>
+          </div>
+          <div>
+            <dt>Due date</dt>
+            <dd>{{ task.due_date|date:"F j, Y"|default:"Not set" }}</dd>
+          </div>
+        </dl>
+        <div class="actions">
+          <a class="button" href="{% url 'tasks:edit' task.pk %}">Edit task</a>
+          <a class="button button-danger" href="{% url 'tasks:delete' task.pk %}">Delete task</a>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

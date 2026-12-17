@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tasks/styles.css' %}">
+  </head>
+  <body>
+    <main class="page page-narrow">
+      <a class="back-link" href="{% url 'tasks:list' %}">&larr; Back to tasks</a>
+      <section class="panel">
+        <p class="eyebrow">{% if task %}MAKE AN UPDATE{% else %}A FRESH START{% endif %}</p>
+        <h1>{{ title }}</h1>
+        <p class="subtitle">{% if task %}Adjust the details and save your changes.{% else %}Add the details for your new task.{% endif %}</p>
+        {% for message in messages %}
+          <p class="notice" role="status" aria-live="polite">{{ message }}</p>
+        {% endfor %}
+        <form method="post" class="task-form">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <div class="actions">
+            <button class="button button-submit" type="submit">
+              {% if task %}Save changes{% else %}Create task{% endif %}
+            </button>
+            <a class="button button-secondary" href="{% url 'tasks:list' %}">Cancel</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tasks</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tasks/styles.css' %}">
+  </head>
+  <body>
+    <main class="page dashboard">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1>Today, made <span class="headline-accent">manageable.</span></h1>
+          <p class="subtitle">A little progress adds up. What will you do next?</p>
+        </div>
+        <a class="button button-create" href="{% url 'tasks:create' %}">
+          <span class="button-icon" aria-hidden="true">+</span> Create task
+        </a>
+      </header>
+      <section class="summary" aria-label="Task summary">
+        <div class="summary-card">
+          <span class="summary-number">{{ total_count }}</span>
+          <span class="summary-label">Total tasks</span>
+        </div>
+        <div class="summary-card summary-card-complete">
+          <span class="summary-number">{{ completed_count }}</span>
+          <span class="summary-label">Completed</span>
+        </div>
+        <div class="summary-card summary-card-progress">
+          <span class="summary-number">{{ pending_count }}</span>
+          <span class="summary-label">In progress</span>
+        </div>
+      </section>
+      {% for message in messages %}
+        <p class="notice" role="status" aria-live="polite">{{ message }}</p>
+      {% endfor %}
+      <ul class="task-list">
+        {% for task in tasks %}
+          <li class="task-card">
+            <div class="task-info">
+              <span class="task-check {% if task.completed %}task-check-done{% endif %}" aria-hidden="true">
+                {% if task.completed %}✓{% endif %}
+              </span>
+              <div>
+                <a class="task-title" href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a>
+                {% if task.description %}
+                  <p class="task-description">{{ task.description|truncatechars:90 }}</p>
+                {% endif %}
+              </div>
+              <span class="status {% if task.completed %}status-done{% else %}status-pending{% endif %}">
+                {% if task.completed %}Completed{% else %}Incomplete{% endif %}
+              </span>
+            </div>
+            <div class="task-actions">
+              {% if task.due_date %}
+                <span class="due-date">Due: {{ task.due_date|date:"M j, Y" }}</span>
+              {% endif %}
+              <a class="button button-small button-edit" href="{% url 'tasks:edit' task.pk %}">Update</a>
+              <a class="button button-small button-delete" href="{% url 'tasks:delete' task.pk %}">Delete</a>
+            </div>
+          </li>
+        {% empty %}
+          <li class="empty-state">
+            <div class="empty-icon" aria-hidden="true">✦</div>
+            <h2>Your list is a blank canvas</h2>
+            <p>Add your first task and start building momentum.</p>
+            <a class="button" href="{% url 'tasks:create' %}">Create your first task</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </main>
+  </body>
+</html>
